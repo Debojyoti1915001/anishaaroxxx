@@ -48,6 +48,7 @@ const alphabetGrid = document.querySelector("#alphabet-grid");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxCaption = document.querySelector("#lightbox-caption");
+const lightboxLoveNote = document.querySelector(".lightbox-love-note");
 let activePhoto = 0;
 let lastFocusedElement = null;
 
@@ -89,7 +90,14 @@ function openPhoto(index) {
   lightboxImage.src = photo.src;
   lightboxImage.alt = photo.alt;
   lightboxCaption.textContent = photo.caption;
+  revealLoveNote();
   lightbox.showModal();
+}
+
+function revealLoveNote() {
+  lightboxLoveNote.classList.remove("is-revealing");
+  void lightboxLoveNote.offsetWidth;
+  lightboxLoveNote.classList.add("is-revealing");
 }
 
 function movePhoto(direction) {
@@ -98,6 +106,7 @@ function movePhoto(direction) {
   lightboxImage.src = photo.src;
   lightboxImage.alt = photo.alt;
   lightboxCaption.textContent = photo.caption;
+  revealLoveNote();
 }
 
 document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
