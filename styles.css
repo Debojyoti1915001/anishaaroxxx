@@ -105,6 +105,19 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.4vw, 57px); line-height: 1.14; }
 .alphabet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .alphabet-card { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 12px; min-height: 109px; padding: 19px 18px; border: 1px solid rgba(118, 84, 94, .1); background: rgba(255, 253, 250, .72); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .alphabet-card:hover { transform: translateY(-3px); background: #fffdfa; box-shadow: 0 9px 22px rgba(74, 54, 46, .07); }
+body.alphabet-motion-ready .alphabet-card:not(.is-visible) { opacity: 0; transform: translateY(22px) scale(.96); }
+.alphabet-card.is-entering { animation: alphabet-card-arrive 620ms cubic-bezier(.2, .8, .25, 1) var(--reveal-delay, 0ms) both; }
+.alphabet-card.is-entering .alphabet-letter { animation: alphabet-letter-pop 560ms cubic-bezier(.2, 1.7, .45, 1) calc(var(--reveal-delay, 0ms) + 100ms) both; }
+@keyframes alphabet-card-arrive {
+  0% { opacity: 0; transform: translateY(22px) scale(.96); }
+  72% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes alphabet-letter-pop {
+  0% { transform: scale(.55) rotate(-18deg); }
+  75% { transform: scale(1.18) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 .alphabet-letter { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: var(--plum); background: #eaddd8; font-family: var(--serif); font-size: 20px; }
 .alphabet-message { padding-top: 2px; color: #625954; font-family: var(--serif); font-size: 15px; line-height: 1.55; }
 .surprise-section { padding-top: 112px; padding-bottom: 105px; }

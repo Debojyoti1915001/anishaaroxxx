@@ -85,6 +85,34 @@ apologies.forEach((message, index) => {
   alphabetGrid.append(card);
 });
 
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const alphabetCards = [...alphabetGrid.querySelectorAll(".alphabet-card")];
+  document.body.classList.add("alphabet-motion-ready");
+
+  const revealCard = (card, index) => {
+    card.style.setProperty("--reveal-delay", `${(index % 9) * 55}ms`);
+    card.classList.add("is-visible", "is-entering");
+    card.addEventListener("animationend", (event) => {
+      if (event.target === card && event.animationName === "alphabet-card-arrive") {
+        card.classList.remove("is-entering");
+      }
+    }, { once: true });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealCard(entry.target, alphabetCards.indexOf(entry.target));
+        cardObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    alphabetCards.forEach((card) => cardObserver.observe(card));
+  } else {
+    alphabetCards.forEach(revealCard);
+  }
+}
+
 function openPhoto(index) {
   lastPhotoTrigger = document.activeElement;
   activePhoto = index;
