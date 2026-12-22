@@ -51,6 +51,7 @@ const lightboxCaption = document.querySelector("#lightbox-caption");
 const lightboxLoveNote = document.querySelector(".lightbox-love-note");
 let activePhoto = 0;
 let lastFocusedElement = null;
+let lastPhotoTrigger = null;
 
 memories.forEach((memory, index) => {
   const button = document.createElement("button");
@@ -85,13 +86,26 @@ apologies.forEach((message, index) => {
 });
 
 function openPhoto(index) {
+  lastPhotoTrigger = document.activeElement;
   activePhoto = index;
   const photo = memories[activePhoto];
   lightboxImage.src = photo.src;
   lightboxImage.alt = photo.alt;
   lightboxCaption.textContent = photo.caption;
   revealLoveNote();
-  lightbox.showModal();
+  lightbox.hidden = false;
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.classList.add("photo-viewer-open");
+  document.querySelector(".lightbox-close").focus();
+}
+
+function closePhotoViewer() {
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  lightbox.hidden = true;
+  document.body.classList.remove("photo-viewer-open");
+  lastPhotoTrigger?.focus();
 }
 
 function revealLoveNote() {
@@ -109,15 +123,17 @@ function movePhoto(direction) {
   revealLoveNote();
 }
 
-document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+document.querySelector(".lightbox-close").addEventListener("click", closePhotoViewer);
 document.querySelector(".lightbox-prev").addEventListener("click", () => movePhoto(-1));
 document.querySelector(".lightbox-next").addEventListener("click", () => movePhoto(1));
 lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) lightbox.close();
+  if (event.target === lightbox) closePhotoViewer();
 });
-lightbox.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("is-open")) return;
   if (event.key === "ArrowLeft") movePhoto(-1);
   if (event.key === "ArrowRight") movePhoto(1);
+  if (event.key === "Escape") closePhotoViewer();
 });
 
 const surpriseDialog = document.querySelector("#surprise-dialog");
