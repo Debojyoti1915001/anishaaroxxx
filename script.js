@@ -113,9 +113,37 @@ lightbox.addEventListener("keydown", (event) => {
 const surpriseDialog = document.querySelector("#surprise-dialog");
 const confettiLayer = document.querySelector(".confetti");
 const surpriseVideo = document.querySelector("#surprise-video");
+
+function openSurpriseDialog() {
+  try {
+    if (typeof surpriseDialog.showModal === "function") {
+      surpriseDialog.showModal();
+      return;
+    }
+  } catch (error) {
+    console.warn("Using the accessible surprise fallback:", error);
+  }
+
+  surpriseDialog.setAttribute("open", "");
+  surpriseDialog.classList.add("dialog-fallback");
+  document.body.classList.add("modal-scroll-lock", "fallback-modal-open");
+}
+
+function closeSurpriseDialog() {
+  if (typeof surpriseDialog.close === "function" && surpriseDialog.open) {
+    surpriseDialog.close();
+    return;
+  }
+
+  surpriseDialog.removeAttribute("open");
+  surpriseDialog.classList.remove("dialog-fallback");
+  document.body.classList.remove("modal-scroll-lock", "fallback-modal-open");
+  surpriseVideo.src = "about:blank";
+}
+
 document.querySelector("#surprise-button").addEventListener("click", () => {
   surpriseVideo.src = surpriseVideo.dataset.src;
-  surpriseDialog.showModal();
+  openSurpriseDialog();
   confettiLayer.replaceChildren();
   const confettiMarks = ["✿", "♡", "✧", "·"];
   for (let index = 0; index < 27; index += 1) {
@@ -128,11 +156,18 @@ document.querySelector("#surprise-button").addEventListener("click", () => {
     confettiLayer.append(piece);
   }
 });
-document.querySelector(".dialog-close").addEventListener("click", () => surpriseDialog.close());
-document.querySelector(".dialog-done").addEventListener("click", () => surpriseDialog.close());
+document.querySelector(".dialog-close").addEventListener("click", closeSurpriseDialog);
+document.querySelector(".dialog-done").addEventListener("click", closeSurpriseDialog);
 surpriseDialog.addEventListener("close", () => {
   surpriseVideo.src = "about:blank";
+  surpriseDialog.classList.remove("dialog-fallback");
+  document.body.classList.remove("modal-scroll-lock", "fallback-modal-open");
 });
 surpriseDialog.addEventListener("click", (event) => {
-  if (event.target === surpriseDialog) surpriseDialog.close();
+  if (event.target === surpriseDialog) closeSurpriseDialog();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && surpriseDialog.classList.contains("dialog-fallback")) {
+    closeSurpriseDialog();
+  }
 });
