@@ -118,7 +118,22 @@ body.alphabet-motion-ready .alphabet-card:not(.is-visible) { opacity: 0; transfo
   75% { transform: scale(1.18) rotate(5deg); }
   100% { transform: scale(1) rotate(0); }
 }
-.alphabet-letter { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: var(--plum); background: #eaddd8; font-family: var(--serif); font-size: 20px; }
+.alphabet-letter { position: relative; isolation: isolate; display: grid; width: 40px; height: 40px; overflow: hidden; place-items: center; border-radius: 50%; color: var(--plum); background: #eaddd8; font-family: var(--serif); font-size: 20px; }
+.alphabet-card:nth-child(6n + 1) .alphabet-letter { background: #f2dce4; }
+.alphabet-card:nth-child(6n + 2) .alphabet-letter { background: #f8e4d3; }
+.alphabet-card:nth-child(6n + 3) .alphabet-letter { background: #f3edc6; }
+.alphabet-card:nth-child(6n + 4) .alphabet-letter { background: #dcebe0; }
+.alphabet-card:nth-child(6n + 5) .alphabet-letter { background: #dce8f4; }
+.alphabet-card:nth-child(6n) .alphabet-letter { background: #e8def1; }
+.alphabet-letter::after { position: absolute; z-index: 1; top: -30%; bottom: -30%; left: -45%; width: 45%; content: ""; opacity: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), #fffdf2, rgba(255,220,239,.8), transparent); filter: blur(1px); transform: translateX(-160%) rotate(28deg); pointer-events: none; }
+.alphabet-glyph { position: relative; z-index: 2; }
+.alphabet-card.is-visible .alphabet-letter::after { animation: letter-light-travel 7s ease-in-out calc(var(--light-delay, 0ms) - 7s) infinite; }
+@keyframes letter-light-travel {
+  0%, 5% { opacity: 0; transform: translateX(-160%) rotate(28deg); }
+  9% { opacity: 1; }
+  22% { opacity: .9; transform: translateX(480%) rotate(28deg); }
+  27%, 100% { opacity: 0; transform: translateX(480%) rotate(28deg); }
+}
 .alphabet-message { padding-top: 2px; color: #625954; font-family: var(--serif); font-size: 15px; line-height: 1.55; }
 .surprise-section { padding-top: 112px; padding-bottom: 105px; }
 .surprise-card { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; min-height: 350px; overflow: hidden; padding: 54px clamp(30px, 7vw, 82px); color: #fffaf4; background: var(--plum-dark); }

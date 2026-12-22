@@ -77,7 +77,10 @@ apologies.forEach((message, index) => {
   const letter = document.createElement("span");
   letter.className = "alphabet-letter";
   letter.setAttribute("aria-hidden", "true");
-  letter.textContent = alphabet[index];
+  const glyph = document.createElement("span");
+  glyph.className = "alphabet-glyph";
+  glyph.textContent = alphabet[index];
+  letter.append(glyph);
   const text = document.createElement("p");
   text.className = "alphabet-message";
   text.textContent = message;
@@ -91,6 +94,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
   const revealCard = (card, index) => {
     card.style.setProperty("--reveal-delay", `${(index % 9) * 55}ms`);
+    card.style.setProperty("--light-delay", `${index * 190}ms`);
     card.classList.add("is-visible", "is-entering");
     card.addEventListener("animationend", (event) => {
       if (event.target === card && event.animationName === "alphabet-card-arrive") {
