@@ -25,7 +25,7 @@ const apologies = [
   "I'm sorry from the bottom of my heart.",
   "Just give me one chance to make things right.",
   "Keeping you waiting, confused, and hurt—I'm sorry.",
-  "Late replies and less attention—I owe you a real apology.",
+  "Lost my ability to think of anything apart from your good in L.",
   "Mistakes were mine; please forgive me.",
   "Never wanted to make you cry.",
   "Only you matter to me. I love you, and I'm sorry.",
