@@ -72,13 +72,13 @@
 
     <footer class="footer"><span>made with a very full heart</span><span aria-hidden="true">♡</span><a href="#home">back to the top ↑</a></footer>
 
-    <dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-dialog-title">
+    <div class="surprise-dialog" id="surprise-dialog" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="surprise-dialog-title" hidden>
       <button class="dialog-close" type="button" aria-label="Close surprise">×</button><div class="dialog-icon" aria-hidden="true">☼</div><p class="eyebrow">a little reminder, just for tonight</p>
       <h2 id="surprise-dialog-title">Your only job now<br /><em>is to be gentle with you.</em></h2>
       <div class="comfort-list"><p><span>01</span> Put your comfiest clothes on.</p><p><span>02</span> Have a snack or a warm drink you love.</p><p><span>03</span> Let the workday be done. I’m proud of you.</p></div>
       <p class="dialog-footer">And if you want company, I’m right here. No pressure, ever. ♡</p><button class="button button-primary dialog-done" type="button">I’ll try that <span aria-hidden="true">♡</span></button><div class="confetti" aria-hidden="true"></div>
-      <div class="surprise-video"><iframe id="surprise-video" src="about:blank" data-src="https://www.youtube.com/embed/vA86QFrXoho?si=pbPVhKToqXZcCmz3&amp;autoplay=1" title="A little surprise video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    </dialog>
+      <div class="surprise-video"><iframe id="surprise-video" src="about:blank" data-src="https://www.youtube.com/embed/vA86QFrXoho?si=pbPVhKToqXZcCmz3" title="A little surprise video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </div>
 
     <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">‹</button><figure><img id="lightbox-image" src="" alt="" /><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">›</button></dialog>
   </body>
